@@ -1,0 +1,56 @@
+<meta charset=utf8><style>@font-face{font-family:C;src:url(FONTDIR/cabin-latin-400-normal.woff2);font-weight:400}@font-face{font-family:C;src:url(FONTDIR/cabin-latin-600-normal.woff2);font-weight:600}@font-face{font-family:C;src:url(FONTDIR/cabin-latin-700-normal.woff2);font-weight:700}*{margin:0}body{width:2100px;background:transparent}</style><body><script>
+const NV='#263066',INK='#2a3468',LN='#445186';
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="C" font-size="${o.z||15}" font-weight="${o.w||600}" fill="${o.c||INK}" text-anchor="${o.a||'start'}" dominant-baseline="central" ${o.x||''}>${s}</text>`;
+const defs=`<defs>
+<linearGradient id="pill" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#eef3f0"/><stop offset=".8" stop-color="#edf3f0"/><stop offset="1" stop-color="#cdd4d1"/></linearGradient>
+<linearGradient id="on" x2="0" y2="1"><stop offset="0" stop-color="#4be596"/><stop offset=".2" stop-color="#25dc80"/><stop offset="1" stop-color="#24d47c"/></linearGradient>
+<linearGradient id="cloth" x2="0" y2="1"><stop offset="0" stop-color="#5d7b88"/><stop offset=".25" stop-color="#b9d2dc"/><stop offset=".33" stop-color="#94b4c1"/><stop offset="1" stop-color="#55788c"/></linearGradient>
+<linearGradient id="roll" x2="0" y2="1"><stop offset="0" stop-color="#6f8f9c"/><stop offset=".45" stop-color="#a8c4cf"/><stop offset="1" stop-color="#48626e"/></linearGradient>
+<linearGradient id="slate" x2="0" y2="1"><stop offset="0" stop-color="#b9d0da"/><stop offset="1" stop-color="#6f93a5"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop offset="0" stop-color="#f3f7f9"/><stop offset="1" stop-color="#c3d3dc"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop offset="0" stop-color="#7f93cc"/><stop offset="1" stop-color="#46589c"/></linearGradient>
+<linearGradient id="cylL"><stop offset="0" stop-color="#6d8797"/><stop offset=".14" stop-color="#b9ccd7"/><stop offset=".38" stop-color="#f5f9fb"/><stop offset=".72" stop-color="#cbdae2"/><stop offset="1" stop-color="#647e8f"/></linearGradient>
+<linearGradient id="cylS"><stop offset="0" stop-color="#2f4757"/><stop offset=".16" stop-color="#6c8d9e"/><stop offset=".38" stop-color="#b4cdd8"/><stop offset=".7" stop-color="#7697a8"/><stop offset="1" stop-color="#2c4352"/></linearGradient>
+<linearGradient id="cylB"><stop offset="0" stop-color="#27335f"/><stop offset=".16" stop-color="#5163a6"/><stop offset=".38" stop-color="#93a5da"/><stop offset=".7" stop-color="#5265aa"/><stop offset="1" stop-color="#252f58"/></linearGradient>
+<radialGradient id="glass" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#eaf7ff"/><stop offset=".45" stop-color="#9cc8ea"/><stop offset="1" stop-color="#3f5fa6"/></radialGradient>
+<radialGradient id="led" cx=".4" cy=".35"><stop offset="0" stop-color="#b6ffd9"/><stop offset=".5" stop-color="#25dc80"/><stop offset="1" stop-color="#0a8f4b"/></radialGradient>
+<radialGradient id="ledr" cx=".4" cy=".35"><stop offset="0" stop-color="#ffc4c4"/><stop offset=".5" stop-color="#ef3038"/><stop offset="1" stop-color="#8d0c14"/></radialGradient>
+<filter id="gl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="1" dy="2" stdDeviation="1.6" flood-color="#0b1730" flood-opacity=".5"/></filter></defs>`;
+const btn=(x,y,w,s,on,h=28)=>(on?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#25dc80" filter="url(#gl)"/>`:'')+`<rect x="${x+.75}" y="${y+.75}" width="${w-1.5}" height="${h-1.5}" rx="6.5" fill="url(#${on?'on':'pill'})" stroke="${on?'#1f7f63':'#26304f'}" stroke-width="1.4"/>`+T(x+w/2,y+h/2+1,s,{a:'middle',c:on?'#123c3a':'#3f4967',z:16});
+const win=(W,H,b)=>`<rect x=".5" y=".5" width="${W-1}" height="${H-1}" rx="6" fill="#d9e4e8"/><rect x="2.5" y="2.5" width="${W-5}" height="${H-5}" rx="5" fill="#b1cee1" stroke="${LN}" stroke-width="1.4"/><rect x="8.5" y="33" width="${W-17}" height="${H-41}" rx="6" fill="#d9e1e6" stroke="${LN}" stroke-width="1.4"/>`+icon(12,6,.6,1)+T(40,18,'SimTilt',{z:19,w:700,c:NV})+`<rect x="${W-29}" y="9" width="17" height="17" rx="3" fill="#eef3f0" stroke="${NV}"/><path d="M${W-25} 13l9 9m0-9l-9 9" stroke="${NV}" stroke-width="2"/>`+b;
+const line=(y,W)=>`<path d="M20 ${y}H${W-20}" stroke="#97b3c5" stroke-width="2"/><path d="M20 ${y+1.6}H${W-20}" stroke="#fff" opacity=".7"/>`;
+const views=(W,y)=>['Off','Depth','Focus Map','Lens'].map((n,i)=>btn(20+(W-40+6)/4*i,y,(W-40+6)/4-6,n,i==2)).join('');
+const foot=(W,H,s)=>line(H-58,W)+btn(20,H-44,112,'Reset Lens')+btn(W/2-78,H-44,156,s)+btn(W-112,H-44,92,'Close');
+const slider=(x,y,w,p)=>`<path d="M${x} ${y}h${w}" stroke="#6f7fb0" stroke-width="1.6"/><path d="M${x} ${y+1.6}h${w}" stroke="#fff" opacity=".8"/><rect x="${x+w*p-7}" y="${y-5}" width="14" height="10" rx="5" fill="url(#pill)" stroke="#5a668c" filter="url(#sh)"/>`;
+// tilt-shift lens icons on a 40x40 grid
+function icon(x,y,s,k){const P='#5f68ad',WH='#f7f7fc',D='#29365c';let g;
+ if(k==1)g=`<g transform="rotate(-24 20 20)"><rect x="9" y="29" width="22" height="7" rx="1.5" fill="${P}"/><rect x="12" y="24.5" width="16" height="5" fill="${WH}"/><g transform="rotate(16 20 25)"><rect x="8" y="14" width="24" height="10.5" rx="1.5" fill="${WH}"/><path d="M12 14v10M16 14v10M20 14v10M24 14v10M28 14v10" stroke="#b9bfdc" stroke-width="1.3"/><rect x="6" y="6" width="28" height="7" rx="1.8" fill="${P}"/><path d="M9 6q11-7 22 0z" fill="#cfe6f7"/></g></g>`;
+ if(k==2){let q='',w='';for(let i=0;i<7;i++){const a=(i*360/7+10)*Math.PI/180,b=a+1.05,X=20+6.6*Math.sin(a),Y=20-6.6*Math.cos(a);q+=(i?'L':'M')+X+' '+Y;w+=`<path d="M${X} ${Y}L${20+11.5*Math.sin(b)} ${20-11.5*Math.cos(b)}" stroke="#fff" stroke-width="1.5"/>`}
+  g=`<circle cx="20" cy="20" r="17.5" fill="${WH}"/><circle cx="20" cy="20" r="15" fill="none" stroke="#a9b0d6" stroke-width="2.4" stroke-dasharray="1.7 2.2"/><circle cx="20" cy="20" r="12" fill="${P}"/>${w}<path d="${q}z" fill="#cfe6f7" stroke="#fff" stroke-width="1.4"/>`}
+ if(k==3)g=`<g transform="rotate(-14 20 20)"><rect x="1.500" y="24" width="33" height="13" rx="2.4" fill="${WH}"/><rect x="25" y="21.500" width="6.500" height="3" rx="1" fill="${WH}"/><rect x="5" y="28" width="6" height="5" rx="1" fill="#b9bfdc"/><g transform="rotate(13 18 24)"><rect x="8.500" y="17" width="19" height="6.500" rx="1.200" fill="${P}"/><rect x="6.500" y="9.500" width="23" height="7" rx="1.500" fill="${WH}"/><path d="M11 10v6M15 10v6M19 10v6M23 10v6" stroke="#b9bfdc" stroke-width="1.4"/><rect x="5" y="4" width="26" height="5" rx="1.400" fill="${P}"/><path d="M8 4q10-6 20 0z" fill="#cfe6f7"/></g></g>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#sh)">${g}</g>`}
+const flag=(x,y,s,k,off)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M3 9H53V63Q53 65 51 65H5Q3 65 3 63z" fill="url(#cloth)" stroke="#1d2c36" stroke-width="1.6"/><path d="M5 12V62" stroke="#dcebf1" stroke-width="1.2" opacity=".7"/><path d="M0-1H56V9Q56 11 53.500 11Q50 15 28 15Q6 15 2.500 11Q0 11 0 9z" fill="url(#roll)" stroke="#1d2c36" stroke-width="1.6"/>${icon(8.500,18.500,.97,k)}<path d="M42 50h11v18.500H42z" fill="#6d8e9e" stroke="#2c414d"/><circle cx="47.500" cy="56.500" r="4.300" fill="url(#led${off?'r':''})"/></g>`;
+const pol=(cx,cy,r,d)=>[cx+r*Math.sin(d*Math.PI/180),cy-r*Math.cos(d*Math.PI/180)].map(v=>+v.toFixed(2));
+// Every picture SimTilt draws, at 1x. art.py saves them. Geometry matches src/lens_view.h.
+const cx=152,cyl=(y,h,R,f)=>`<path d="M${cx-R} ${y}Q${cx} ${y+9} ${cx+R} ${y}V${y+h}Q${cx} ${y+h+9} ${cx-R} ${y+h}z" fill="url(#${f})" stroke="#1c2844" stroke-width="1.6"/>`;
+const out=(id,w,h,b,x=2)=>document.body.insertAdjacentHTML('beforeend',`<svg id="${id}" width="${w*x}" height="${h*x}" viewBox="0 0 ${w} ${h}" style="display:block">${defs}${b}</svg>`);
+const O=y=>y-68; // window y to picture y
+out('front',304,214,`<path d="M${cx-138} ${O(112)}Q${cx} ${O(60)} ${cx+138} ${O(112)}z" fill="url(#glass)" stroke="#1c2844" stroke-width="1.6"/>`+cyl(O(112),16,150,'cylS')+cyl(O(130),26,142,'cylB')+cyl(O(156),46,142,'cylL')+cyl(O(206),46,130,'cylL')+cyl(O(255),14,122,'cylS'));
+const Q=y=>y-268;
+out('rear',304,124,cyl(Q(272),34,104,'cylS')+cyl(Q(309),48,134,'cylB')+cyl(Q(360),16,140,'cylS'));
+// Ring marks, flat. 3.9 picture pixels per degree, starting at -20 degrees (rotation at -130). Drawn onto the barrel by lens_view.h.
+const strip=(id,R,from,ms,c,z)=>{const px=3.9,sx=px/(R*Math.PI/180);out(id,1014,64,ms.map(([d,t])=>{const x=(d-from)*px;return`<path d="M${x} 6v14" stroke="${c}" stroke-width="${2.4*sx}"/><g transform="translate(${x} 41) scale(${sx} 2)">${T(0,0,t,{a:'middle',c,z,w:700})}</g>`}).join(''),1)};
+strip('focus',142,-20,[.7,1,1.2,1.5,2,3,4,6,8,12].map(m=>[60*Math.log2(m),m+' m']),NV,18);
+strip('stop',130,-20,[1.4,2,2.8,4,5.6,8,11,16,22,32,45].map((n,i)=>[22*i,n]),NV,18);
+strip('turn',134,-130,[-90,-60,-30,0,30,60,90].map(d=>[d,d+'°']),'#fff',17);
+{const e=88;out('eye',176,176,`<circle cx="${e}" cy="${e}" r="83" fill="url(#slate)" stroke="#1c2844" stroke-width="1.6"/><circle cx="${e}" cy="${e}" r="80" fill="none" stroke="#fff" opacity=".5"/><circle cx="${e}" cy="${e}" r="74" fill="#2f3d66" stroke="#1c2844" stroke-width="2"/>`);}
+{const px=282-480,py=232-104,A=224,arc=d=>90-d*2.6,a1=pol(px,py,A,arc(10)),a2=pol(px,py,A,arc(-10));let q=`<path d="M${a1}A${A} ${A} 0 0 1 ${a2}" fill="none" stroke="#6f7fb0" stroke-width="2.2"/>`;
+ for(let d=-10;d<=10;d++){const[x1,y1]=pol(px,py,A+3,arc(d)),[x2,y2]=pol(px,py,A+(d%5?8:13),arc(d));q+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${INK}" stroke-width="1.4"/>`;if(d%5==0){const[x,y]=pol(px,py,A+31,arc(d));q+=T(x,y,d+'°',{a:'middle',z:14})}}out('arc',84,260,q);}
+out('knob',32,32,`<circle cx="16" cy="16" r="10" fill="url(#pill)" stroke="${NV}" stroke-width="1.6" filter="url(#sh)"/><circle cx="16" cy="16" r="4" fill="#25dc80" stroke="#1f7f63"/>`);
+// Game interface pictures, 1x.
+out('body',392,100,`<rect x="1" y="1" width="390" height="97" rx="10" fill="url(#slate)" stroke="#1c2844" stroke-width="1.6"/><rect x="6" y="6" width="380" height="86" rx="7" fill="none" stroke="#fff" opacity=".45"/>`,1);
+out('title',28,28,icon(1,2,.62,1),1);
+for(const[n,off]of[['flag_on',0],['flag_off',1]])out(n,60,72,flag(2,1,1,1,off),1);
+const face=(w,s)=>{const f=['#8b9096','url(#pill)','url(#on)','#fdfffe'][s];return(s>1?`<rect x="2" y="2" width="${w-4}" height="24" rx="6" fill="${s==2?'#25dc80':'#dfe9ff'}" filter="url(#gl)"/>`:'')+`<rect x="2" y="2" width="${w-4}" height="24" rx="6" fill="${f}" stroke="${s==2?'#1f7f63':'#26304f'}" stroke-width="1.4"/>`};
+for(const w of WIDTHS)out('b'+w,w*4,28,[0,1,2,3].map(s=>`<g transform="translate(${w*s} 0)">${face(w,s)}</g>`).join(''),1);
+</script>

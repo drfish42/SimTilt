@@ -1,0 +1,35 @@
+name: Build and test
+on:
+  push:
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simcity-4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: simcity-4/package.sh dist
+      - uses: actions/upload-artifact@v4
+        with: { name: simcity-4, path: dist/*.zip, if-no-files-found: error }
+  reticulating-splines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: reticulating-splines/package.sh dist
+      - uses: actions/upload-artifact@v4
+        with: { name: reticulating-splines, path: dist/*.zip, if-no-files-found: error }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb xdotool libgl1-mesa-dri libgl1 libegl1 libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 libasound2t64 libfontconfig1 python3-pil
+      - name: Play the official release with SimTilt beside it
+        run: |
+          curl -fsSL --retry 3 https://github.com/Realm667/Reticulating-Splines/releases/download/v1.0.0/ReticulatingSplines-1.0.0-linux-x64.tar.gz -o game.tgz
+          mkdir unpacked && tar xzf game.tgz -C unpacked
+          pack=$(find unpacked -name '*.pck' | head -1)
+          /usr/bin/python3 reticulating-splines/test/run.py "$(dirname "$pack")" dist/*.zip pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-pictures, path: pictures, if-no-files-found: ignore }
